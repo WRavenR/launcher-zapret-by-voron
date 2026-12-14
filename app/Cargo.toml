@@ -1,0 +1,16 @@
+[package]
+name = "launcher-zapret-voron"
+version = "1.5.0"
+edition = "2021"
+description = "LauncherZapretByVoron - modern GUI frontend for zapret-discord-youtube"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+encoding_rs = "0.8"
+ureq = { version = "2", features = ["json"] }

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LauncherZapretByVoron</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <script>
+    // Apply the saved UI mode before first paint so the correct layout shows
+    // immediately (no flash of the other mode). Default: simple.
+    try {
+      document.body.className = localStorage.getItem("lzv-mode") === "expert" ? "mode-expert" : "mode-simple";
+    } catch (e) { document.body.className = "mode-simple"; }
+  </script>
+  <div class="app">
+    <header class="titlebar">
+      <div class="tb-drag" data-tauri-drag-region>
+        <div class="tb-brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 512 512" width="100%" height="100%" aria-hidden="true">
+              <defs><linearGradient id="bgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+              <path d="M120 120 L256 408 L392 120 L312 120 L256 292 L200 120 Z" fill="url(#bgm)"/>
+              <path d="M312 88 L212 272 L272 272 L236 424 L352 224 L288 224 L340 88 Z" fill="#facc15"/>
+            </svg>
+          </div>
+          <div class="tb-brand-text">
+            <div class="brand-name">LauncherZapret</div>
+            <div class="brand-sub">by Voron · v<span id="appVersion">1.5.0</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="titlebar-controls">
+        <button class="winbtn" id="btnMin" title="Свернуть" aria-label="Свернуть"><svg viewBox="0 0 12 12"><rect x="2" y="5.4" width="8" height="1.2" fill="currentColor"/></svg></button>
+        <button class="winbtn" id="btnMax" title="Развернуть" aria-label="Развернуть"><svg viewBox="0 0 12 12"><rect x="2.6" y="2.6" width="6.8" height="6.8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <button class="winbtn close" id="btnClose" title="Закрыть" aria-label="Закрыть"><svg viewBox="0 0 12 12"><path d="M3 3 L9 9 M9 3 L3 9" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+      </div>
+    </header>
+    <div class="app-row">
+    <aside class="sidebar">
+      <nav id="nav">
+        <button class="nav-item active" data-panel="dashboard" data-i18n="nav.dashboard">Панель</button>
+        <button class="nav-item" data-panel="strategies" data-i18n="nav.strategies">Стратегии</button>
+        <button class="nav-item" data-panel="settings" data-i18n="nav.settings">Настройки</button>
+        <button class="nav-item" data-panel="fakes" data-i18n="nav.fakes">Активные фейки</button>
+        <button class="nav-item" data-panel="updates" data-i18n="nav.updates">Обновления</button>
+        <button class="nav-item" data-panel="diagnostics" data-i18n="nav.diagnostics">Диагностика</button>
+        <button class="nav-item" data-panel="tests" data-i18n="nav.tests">Тесты и списки</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="UI mode">
+          <button type="button" data-mode="simple" data-i18n="mode.simple" role="tab">Простой</button>
+          <button type="button" data-mode="expert" data-i18n="mode.expert" role="tab">Экспертный</button>
+        </div>
+        <div class="pill" id="elevPill">права: —</div>
+        <div class="row" style="margin:0">
+          <button class="btn ghost small" id="btnElevate" data-i18n="btn.runAdmin">От администратора</button>
+          <button class="btn ghost small" id="btnLang" title="Switch language / Сменить язык">EN</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="status-row">
+          <div class="pill" id="pillService">сервис: —</div>
+          <div class="pill" id="pillWinws">winws2: —</div>
+          <div class="pill" id="pillDivert">WinDivert: —</div>
+          <div class="pill mono" id="pillStrategy">стратегия: —</div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="btnStart" data-i18n="btn.start">Запустить</button>
+          <button class="btn" id="btnStop" data-i18n="btn.stop">Остановить</button>
+          <button class="btn danger" id="btnRemove" data-i18n="btn.remove">Удалить сервис</button>
+          <button class="btn ghost" id="btnRefresh" data-i18n="btn.refresh">Обновить</button>
+        </div>
+      </header>
+
+      <!-- ===== Simple mode: one screen, one button, no jargon ===== -->
+      <section class="panel" id="panel-simple">
+        <div class="simple-wrap">
+          <div class="simple-card">
+            <div class="simple-status">
+              <span class="simple-dot" id="simpleDot"></span>
+              <div class="simple-status-text">
+                <div class="simple-title" id="simpleTitle">Обход выключен</div>
+                <div class="simple-sub" id="simpleSub">Нажмите кнопку, чтобы включить обход</div>
+              </div>
+            </div>
+            <div class="power-wrap">
+              <button class="power-circle" id="btnPower" data-state="off" aria-label="Включить обход">
+                <span class="pc-spin"></span>
+                <svg class="pc-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3 v9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                  <path d="M6.5 6.6 a8 8 0 1 0 11 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                </svg>
+              </button>
+              <span class="power-caption" id="btnPowerCaption">Включить обход</span>
+            </div>
+            <div class="simple-row">
+              <label class="fld simple-strat">
+                <span data-i18n="simple.strategy">Стратегия</span>
+                <select id="simpleStrategy"></select>
+              </label>
+            </div>
+            <p class="simple-feedback" id="simpleFeedback"></p>
+            <div class="simple-actions" id="simpleActions" hidden>
+              <button class="btn small" id="simpleFixBtn" data-i18n="simple.fixBtn">Сменить стратегию</button>
+            </div>
+            <div class="simple-help">
+              <span data-i18n="simple.helpText">Не открываются YouTube, Discord или другие сайты? </span>
+              <a href="#" id="linkSimpleDiag" data-i18n="simple.helpLink">Проверить настройки</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel active" id="panel-dashboard">
+        <div class="grid">
+          <div class="card">
+            <h2 data-i18n="dash.engine">Движок</h2>
+            <div class="kv"><span data-i18n="kv.appVer">версия приложения</span><b id="dAppVer">—</b></div>
+            <div class="kv"><span data-i18n="kv.engineVer">версия движка</span><b id="dEngineVer">—</b></div>
+            <div class="kv"><span data-i18n="kv.root">корень движка</span><b id="dRoot" class="mono">—</b></div>
+            <div class="kv"><span data-i18n="kv.strategy">текущая стратегия</span><b id="dStrategy">—</b></div>
+            <div class="kv"><span data-i18n="kv.updCheck">автопроверка обновлений</span><b id="dUpdates">—</b></div>
+            <button class="btn ghost" id="btnCheckUpdates" data-i18n="btn.checkUpdates">Проверить обновления</button>
+            <p class="hint" id="updateHint"></p>
+          </div>
+          <div class="card">
+            <h2 data-i18n="dash.quick">Быстрые действия</h2>
+            <div class="row">
+              <button class="btn primary" id="btnReinstall" data-i18n="btn.reinstall">Переустановить сервис (текущая стратегия)</button>
+            </div>
+            <div class="row">
+              <button class="btn" id="btnTcp" data-i18n="btn.tcp">Включить TCP timestamps</button>
+              <button class="btn" id="btnUserLists" data-i18n="btn.userLists">Создать пользовательские списки</button>
+            </div>
+            <div class="kv"><span data-i18n="kv.gameFilter">фильтр игр</span><b id="dGameFilter">—</b></div>
+            <div class="kv"><span data-i18n="kv.ws">YouTube WS</span><b id="dWs">—</b></div>
+            <div class="kv"><span data-i18n="kv.ipset">ipset</span><b id="dIpset">—</b></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="dash.log">Журнал</h2>
+          <pre id="log" class="log mono">готово.</pre>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-strategies">
+        <div class="card">
+          <h2><span data-i18n="strat.title">Стратегии</span> (<span id="strCount">0</span>)</h2>
+          <p class="hint" data-i18n-html="strat.hint">Разобрано из перенесённых файлов <span class="mono">general*.bat</span> — те же аргументы, которые оригинальный <span class="mono">service.bat</span> передаёт в <span class="mono">sc create</span>.</p>
+          <div class="table-wrap">
+            <table class="table" id="strategies">
+              <thead><tr><th>#</th><th data-i18n="strat.thName">Стратегия</th><th data-i18n="strat.thProfiles">Профили</th><th data-i18n="strat.thDesyncs">Десинхронизации</th><th data-i18n="strat.thPorts">Порты</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="hint" id="stratStatus"></p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-settings">
+        <div class="grid">
+          <div class="card">
+            <h2 data-i18n="set.gameFilter">Фильтр игр</h2>
+            <div class="row">
+              <label class="fld"><span data-i18n="set.mode">Режим</span>
+                <select id="gfMode">
+                  <option value="disabled" data-i18n="opt.disabled">отключён</option>
+                  <option value="all" data-i18n="opt.all">TCP и UDP</option>
+                  <option value="tcp" data-i18n="opt.tcp">TCP</option>
+                  <option value="udp" data-i18n="opt.udp">UDP</option>
+                </select>
+              </label>
+            </div>
+            <div class="row">
+              <label class="fld"><span data-i18n="set.tcpPorts">Порты TCP</span><input id="gfTcp" class="mono" /></label>
+              <label class="fld"><span data-i18n="set.udpPorts">Порты UDP</span><input id="gfUdp" class="mono" /></label>
+            </div>
+            <div class="row"><button class="btn primary" id="btnSaveGf" data-i18n="btn.saveGf">Сохранить фильтр игр</button></div>
+            <p class="hint" id="gfHint"></p>
+          </div>
+          <div class="card">
+            <h2>YouTube WS</h2>
+            <div class="row">
+              <label class="fld"><span data-i18n="set.mode">Режим</span>
+                <select id="wsMode"></select>
+              </label>
+            </div>
+            <div class="row"><button class="btn primary" id="btnSaveWs" data-i18n="btn.saveWs">Сохранить режим WS</button></div>
+            <p class="hint mono" id="wsProfile"></p>
+          </div>
+          <div class="card">
+            <h2 data-i18n="set.ipset">Фильтр IPSet</h2>
+            <div class="kv"><span data-i18n="set.status">Статус</span><b id="ipsetStatus">—</b></div>
+            <div class="row">
+              <button class="btn" data-ipset="none" data-i18n="btn.ipsetNone">Переключить: отключён</button>
+              <button class="btn" data-ipset="any" data-i18n="btn.ipsetAny">Переключить: любой</button>
+              <button class="btn" data-ipset="loaded" data-i18n="btn.ipsetLoaded">Переключить: загружен</button>
+            </div>
+            <div class="row"><button class="btn ghost" id="btnIpsetUpdate" data-i18n="btn.ipsetUpdate">Обновить ipset-список с GitHub</button></div>
+          </div>
+          <div class="card">
+            <h2 data-i18n="set.autoUpd">Автопроверка обновлений</h2>
+            <div class="kv"><span data-i18n="set.state">Состояние</span><b id="cuState">—</b></div>
+            <div class="row">
+              <button class="btn" id="btnCuOn" data-i18n="btn.enable">Включить</button>
+              <button class="btn danger" id="btnCuOff" data-i18n="btn.disable">Отключить</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-fakes">
+        <div class="card">
+          <h2 data-i18n="fakes.title">Активные fake-файлы</h2>
+          <p class="hint"><span data-i18n="fakes.hint1">Текущий активный:</span> Discord UDP <b id="curDiscord">—</b> · GameFilter UDP <b id="curGame">—</b>. <span data-i18n="fakes.hint2">Заменённые файлы сохраняются в engine/backups/.</span></p>
+          <div class="table-wrap">
+            <table class="table" id="fakes">
+              <thead><tr><th>#</th><th data-i18n="fakes.thFile">Файл</th><th>SHA-256</th><th data-i18n="fakes.thMatches">Совпадения</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-updates">
+        <div class="grid">
+          <div class="card">
+            <h2 data-i18n="upd.title">Проверка обновлений</h2>
+            <div class="kv"><span data-i18n="upd.localVer">локальная версия движка</span><b id="updLocal">—</b></div>
+            <div class="kv"><span data-i18n="upd.remoteVer">последняя версия</span><b id="updRemote">—</b></div>
+            <div class="row">
+              <button class="btn primary" id="btnUpdCheck" data-i18n="btn.checkUpdates">Проверить обновления</button>
+            </div>
+            <p class="hint" id="updHint"></p>
+            <p class="hint mono" id="updLinks"></p>
+          </div>
+          <div class="card">
+            <h2 data-i18n="upd.ipsetCard">IPSet-список</h2>
+            <div class="kv"><span data-i18n="upd.ipsetStatus">статус</span><b id="updIpsetStatus">—</b></div>
+            <div class="row">
+              <button class="btn" id="btnUpdIpset" data-i18n="btn.ipsetUpdate">Обновить ipset-список с GitHub</button>
+            </div>
+            <p class="hint" data-i18n="upd.ipsetHint">Список IP-адресов загружается из репозитория zapret-discord-youtube.</p>
+          </div>
+          <div class="card">
+            <h2 data-i18n="upd.hostsCard">Файл hosts</h2>
+            <div class="row">
+              <button class="btn" id="btnUpdHosts" data-i18n="btn.checkHosts">Проверить hosts</button>
+            </div>
+            <p class="hint" id="updHostsOut" data-i18n="upd.hostsHint">Проверка системного hosts-файла на подозрительные записи.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-diagnostics">
+        <div class="card">
+          <h2 data-i18n="diag.title">Диагностика</h2>
+          <div class="row"><button class="btn primary" id="btnDiag" data-i18n="btn.runDiag">Запустить диагностику</button></div>
+          <div class="table-wrap">
+            <table class="table" id="diag">
+              <thead><tr><th data-i18n="diag.thCheck">Проверка</th><th data-i18n="diag.thResult">Результат</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-tests">
+        <div class="grid">
+          <div class="card">
+            <h2 data-i18n="tests.title">Проверка конфигурации</h2>
+            <div class="row"><button class="btn primary" id="btnTests" data-i18n="btn.runTests">Запустить тесты (PowerShell)</button></div>
+            <pre id="testOut" class="log mono">—</pre>
+          </div>
+          <div class="card">
+            <h2 data-i18n="tests.userLists">Пользовательские списки</h2>
+            <div class="row">
+              <label class="fld"><span data-i18n="tests.file">Файл</span>
+                <select id="listFile">
+                  <option>list-general-user.txt</option>
+                  <option>list-exclude-user.txt</option>
+                  <option>ipset-exclude-user.txt</option>
+                </select>
+              </label>
+            </div>
+            <textarea id="listBody" class="mono" rows="10"></textarea>
+            <div class="row"><button class="btn primary" id="btnSaveList" data-i18n="btn.saveList">Сохранить список</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

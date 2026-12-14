@@ -1,0 +1,31 @@
+# ---- build artifacts (publish installer via GitHub Releases, not source) ----
+app/target/
+dist/
+installer/*.exe
+installer/*.zip
+*.msi
+
+# ---- vendored crates: fetched from crates.io at build time, do not publish ----
+vendor/
+
+# ---- runtime / user data (may contain personal lists & backups) ----
+engine/lists/*-user.txt
+engine/lists/*.backup
+engine/utils/*.enabled.user
+*.log
+logs/
+
+# ---- scratch / test files (must not be published) ----
+diag_probe.c
+proj_test.c
+proj_test.rs
+proj_test.txt
+_probe.*
+scratch.*
+
+# ---- OS / editor ----
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
