@@ -39,10 +39,10 @@ this app only orchestrates it.
 
 ## ⬇ Скачивание / Download
 
-Готовый установщик публикуется **только в разделе [Releases](../../releases)**
+Готовый установщик публикуется **только в разделе [Releases](https://github.com/WRavenR/launcher-zapret-by-voron/releases)**
 (отдельный раздел GitHub), а не в исходном коде.
 
-The installer is published **only under [Releases](../../releases)**, not in the source tree.
+The installer is published **only under [Releases](https://github.com/WRavenR/launcher-zapret-by-voron/releases)**, not in the source tree.
 
 1. Откройте страницу **Releases** этого репозитория.
 2. Скачайте `LauncherZapretByVoron-<версия>-setup.exe`.
@@ -56,7 +56,7 @@ The installer is published **only under [Releases](../../releases)**, not in the
 
 ```powershell
 # 1. Клонировать
-git clone <repo-url> && cd LauncherZapretByVoron
+git clone https://github.com/WRavenR/launcher-zapret-by-voron.git && cd launcher-zapret-by-voron
 
 # 2. Собрать приложение + portable zip + установщик
 .\build\build.ps1 -Installer
