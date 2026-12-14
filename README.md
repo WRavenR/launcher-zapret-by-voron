@@ -7,10 +7,10 @@
 A modern, frameless dark-mode GUI wrapper for the **zapret** DPI-bypass engine on Windows.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-blue.svg)]()
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-blue.svg)](https://github.com/WRavenR/launcher-zapret-by-voron)
 [![Engine](https://img.shields.io/badge/engine-zapret-green.svg)](https://github.com/Flowseal/zapret-discord-youtube)
 
-**[⬇ Скачать установщик (Releases)](#-скачивание)** · [Сборка из исходников](#-сборка-из-исходников) · [Лицензии](#-лицензии)
+**[⬇ Скачать установщик (Releases)](#-скачивание--download)** · [Сборка из исходников](#-сборка-из-исходников--build-from-source) · [Лицензии](#-лицензии--license)
 
 </div>
 
