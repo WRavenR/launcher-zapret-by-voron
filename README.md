@@ -9,8 +9,9 @@ A modern, frameless dark-mode GUI wrapper for the **zapret** DPI-bypass engine o
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-blue.svg)](https://github.com/WRavenR/launcher-zapret-by-voron)
 [![Engine](https://img.shields.io/badge/engine-zapret-green.svg)](https://github.com/Flowseal/zapret-discord-youtube)
+[![Support on Boosty](https://img.shields.io/badge/Boosty-support-ff5c9e.svg)](https://boosty.to/blackravenofficial/posts/d46502f7-6963-4bd1-8322-dd30acdf9d79?share=post_link)
 
-**[⬇ Скачать установщик (Releases)](#-скачивание--download)** · [Сборка из исходников](#-сборка-из-исходников--build-from-source) · [Лицензии](#-лицензии--license)
+**[⬇ Скачать установщик (Releases)](#-скачивание--download)** · [Сборка из исходников](#-сборка-из-исходников--build-from-source) · [Лицензии](#-лицензии--license) · [💜 Поддержать](#-поддержать--support)
 
 </div>
 
@@ -80,6 +81,17 @@ git clone https://github.com/WRavenR/launcher-zapret-by-voron.git && cd launcher
   https://github.com/basil00/WinDivert
 - Проект **не аффилирован** и не одобряется авторами оригинала (bol-van, Flowseal,
   basil00); имена используются только для атрибуции. / Not affiliated with upstream authors.
+
+## 💜 Поддержать / Support
+
+Программа полностью **бесплатная** и с открытым исходным кодом — скачать её можно
+всегда и без оплаты. Если проект оказался полезным, ты можешь поддержать автора
+на **Boosty** (разовая сумма или подписка — по желанию):
+
+**[🔗 Поддержать на Boosty](https://boosty.to/blackravenofficial/posts/d46502f7-6963-4bd1-8322-dd30acdf9d79?share=post_link)**
+
+Донат идёт на развитие: новые стратегии, обновления и тест-устройства.
+Поддержка **не влияет** на доступ к файлу — ссылка на Releases открыта всем.
 
 ## ⚠ Дисклеймер / Disclaimer
 
